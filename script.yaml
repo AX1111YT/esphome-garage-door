@@ -1,0 +1,80 @@
+esphome:
+  name: garage-door
+  friendly_name: Garage Door Controller
+
+esp32:
+  board: esp32dev
+  framework:
+    type: arduino
+
+# Enable the Web Dashboard
+web_server:
+  port: 80
+  version: 2
+
+# Wi-Fi Configuration - Replace with your network details
+wifi:
+  ssid: "YOUR_WIFI_SSID"
+  password: "YOUR_WIFI_PASSWORD"
+
+switch:
+  - platform: gpio
+    pin: 69
+    id: relay_open
+    name: "Open Relay Input"
+    internal: true
+    restore_mode: ALWAYS_OFF
+
+  - platform: gpio
+    pin: 69
+    id: relay_close
+    name: "Close Relay Input"
+    internal: true
+    restore_mode: ALWAYS_OFF
+
+  - platform: gpio
+    pin: 69
+    id: relay_stop
+    name: "Stop Relay Input"
+    internal: true
+    restore_mode: ALWAYS_OFF
+
+# Reed switch to monitor if the door is fully closed
+binary_sensor:
+  - platform: gpio
+    pin:
+      number: 4
+      mode: INPUT_PULLUP
+      inverted: true  # Assumes the switch pulls to GND when the magnet is present (Door Closed)
+    id: garage_reed_switch
+    name: "Garage Door State Sensor"
+    internal: true
+
+# The Cover component combines the relays and sensor into a single UI element
+cover:
+  - platform: template
+    name: "Garage Door"
+    device_class: garage
+    
+    # This checks the reed switch to display the correct status on your dashboard
+    lambda: |-
+      if (id(garage_reed_switch).state) {
+        return COVER_CLOSED;
+      } else {
+        return COVER_OPEN;
+      }
+      
+    open_action:
+      - switch.turn_on: relay_open
+      - delay: 400ms
+      - switch.turn_off: relay_open
+
+    close_action:
+      - switch.turn_on: relay_close
+      - delay: 400ms
+      - switch.turn_off: relay_close
+
+    stop_action:
+      - switch.turn_on: relay_stop
+      - delay: 400ms
+      - switch.turn_off: relay_stop
