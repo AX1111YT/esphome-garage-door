@@ -6,6 +6,9 @@ esp32:
   board: esp32dev
   framework:
     type: arduino
+    
+# Enable logging
+logger:
 
 # Enable the Web Dashboard
 web_server:
