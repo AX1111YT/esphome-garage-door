@@ -10,6 +10,11 @@ esp32:
 # Enable logging
 logger:
 
+# Enbale over the air updates
+ota:
+  - platform: esphome
+    password: superduperpassword
+
 # Enable the Web Dashboard
 web_server:
   port: 80
@@ -29,6 +34,9 @@ switch:
     pin:
       number: 69
       inverted: true
+      mode:
+        output: true
+        open_drain: true
     id: relay_open
     name: "Open Garage Door"
     internal: true
@@ -38,6 +46,9 @@ switch:
     pin:
       number: 69
       inverted: true
+      mode:
+        output: true
+        open_drain: true
     id: relay_close
     name: "Close Garage Door"
     internal: true
@@ -47,6 +58,9 @@ switch:
     pin:
       number: 69
       inverted: true
+      mode:
+        output: true
+        open_drain: true
     id: relay_stop
     name: "Stop Garage Door"
     internal: true
@@ -80,6 +94,7 @@ cover:
     open_action:
       - switch.turn_off: relay_close
       - switch.turn_off: relay_stop
+      - delay: 100ms
       - switch.turn_on: relay_open
       - delay: 400ms
       - switch.turn_off: relay_open
@@ -87,6 +102,7 @@ cover:
     close_action:
       - switch.turn_off: relay_open
       - switch.turn_off: relay_stop
+      - delay: 100ms
       - switch.turn_on: relay_close
       - delay: 400ms
       - switch.turn_off: relay_close
@@ -94,6 +110,7 @@ cover:
     stop_action:
       - switch.turn_off: relay_open
       - switch.turn_off: relay_close
+      - delay: 100ms
       - switch.turn_on: relay_stop
       - delay: 400ms
       - switch.turn_off: relay_stop
