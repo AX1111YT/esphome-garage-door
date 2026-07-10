@@ -24,10 +24,22 @@ web_server:
  #   username: "admin"
  #   password: "mysuperduperdeuluxpassword@69"
 
-# Wi-Fi Configuration - Replace with your network details
+# Wi-Fi Configuration
 wifi:
-  ssid: "YOUR_WIFI_SSID"
-  password: "YOUR_WIFI_PASSWORD"
+  networks:
+    - ssid: "YOUR_SUPER_SECRET_SSID"
+      password: "YOUR_SUPER_SECRET_PASSWORD"
+      manual_ip:
+        static_ip: 192.168.1.50
+        gateway: 192.168.1.1
+        subnet: 255.255.255.0
+        dns1: 192.168.1.1
+        dns2: 8.8.8.8
+
+# Make the esp broadcast a network
+  ap:
+    ssid: Garagearr
+    password: "YOUR_SUPER_SECRET_PASSWORD"
 
 switch:
   - platform: gpio
